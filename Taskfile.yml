@@ -17,6 +17,7 @@ tasks:
       - generate:v1_10
       - generate:v1_11
       - generate:v1_12
+      - generate:v1_13
 
   generate:v1_9:
     dir: model/v1_9
@@ -57,3 +58,13 @@ tasks:
         --schema-output https://json.schemastore.org/aiproj-1.12.json=aiproj.gen.go
         -p v1_12
         ../../versions/v1_12/schema.json
+
+  generate:v1_13:
+    dir: model/v1_13
+    cmds:
+      - >-
+        go run {{.GOJSONSCHEMA}} {{.GOJSONSCHEMA_FLAGS}}
+        --schema-root-type https://json.schemastore.org/aiproj-1.13.json=AIProj
+        --schema-output https://json.schemastore.org/aiproj-1.13.json=aiproj.gen.go
+        -p v1_13
+        ../../versions/v1_13/schema.json

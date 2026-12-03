@@ -17,3 +17,12 @@ func Validate(data []byte) error {
 
 	return nil
 }
+
+func MigrateToV113(data []byte) ([]byte, error) {
+	migrated, err := versions.MigratePayloadToVersion(data, versions.V1_13)
+	if err != nil {
+		return nil, fmt.Errorf("migrate aiproj %s -> %s: %w", versions.V1_12, versions.V1_13, err)
+	}
+
+	return migrated, nil
+}
